@@ -9,7 +9,28 @@
 
 先安装并启动 [Codex Dream Skin](https://github.com/Fei-Away/Codex-Dream-Skin)。本仓库是主题包，不包含其安装器、注入器或任何 Codex 用户数据。
 
-## 安装主题（推荐：复制整个主题文件夹）
+## 一键安装（推荐）
+
+下载并解压后，在主题包根目录右击 `install-theme.ps1`，选择“使用 PowerShell 运行”。
+
+若 Windows 阻止执行，在同一目录打开 PowerShell 后运行：
+
+```powershell
+Unblock-File .\install-theme.ps1
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\install-theme.ps1
+```
+
+脚本会自动：
+
+- 复制两套主题到 `%LOCALAPPDATA%\CodexDreamSkin\themes`；
+- 将暖棕玻璃样式写入 Dream Skin 的托管自定义样式区；
+- 保留 Dream Skin 的基础样式，不会覆盖整个皮肤文件。
+
+完成后右击 Dream Skin 托盘图标，选择 **已保存主题** → 选择任一 Mu Peiling 主题 → **应用或重新应用**。若当前窗口未刷新，再使用桌面的 **Codex Dream Skin** 快捷方式重启 Codex。
+
+运行 `install-theme.ps1 -ThemesOnly` 可只安装两套可切换主题，不修改你已有的共享样式。
+
+## 手动安装（不运行脚本时）
 
 无需在 Codex 设置里手动填写 `theme.json`，也不要只导入 `art.png`；那样只能换壁纸，不能保留本主题的焦点和深色配置。
 
