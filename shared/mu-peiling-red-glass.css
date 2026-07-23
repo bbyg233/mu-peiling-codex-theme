@@ -1,0 +1,104 @@
+/* Windows Codex Dream Skin: Mu Peiling red-glass override.
+ *
+ * Unified surface system.
+ *
+ * Theme folders define only wallpaper and focus point.  This shared file owns
+ * the application chrome for every route and every saved theme.
+ */
+
+html.codex-dream-skin {
+  --dream-accent: oklch(0.62 0.16 25);
+  --dream-accent-ink: oklch(0.97 0.012 70);
+  --dream-text: oklch(0.93 0.01 65);
+  --dream-text-muted: oklch(0.74 0.018 55);
+
+  --mu-glass: rgb(24 14 12 / 46%);
+  --mu-glass-edge: rgb(255 206 144 / 20%);
+  --mu-sidebar-near: rgb(20 12 10 / 76%);
+  --mu-sidebar-mid: rgb(20 12 10 / 48%);
+  --mu-sidebar-far: rgb(20 12 10 / 22%);
+}
+
+/* Canvas: wallpaper is visible across chat, New Task, Settings and Sites.
+ * The :has selector wins over the Windows task/home fallback during first
+ * launch, before the homepage marker is attached. */
+html.codex-dream-skin.dream-art-wide:is(.dream-task-ambient, .dream-task-banner):has(main.main-surface.dream-task)
+  main.main-surface.dream-task,
+html.codex-dream-skin.dream-art-wide main.main-surface,
+html.codex-dream-skin.dream-art-wide div.main-surface,
+html.codex-dream-skin.dream-art-wide .app-shell-main-content-viewport,
+html.codex-dream-skin.dream-art-wide .app-shell-main-content-frame,
+html.codex-dream-skin.dream-art-wide [class~="bg-token-main-surface-primary"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Navigation: one consistent warm dark gradient on all routes. */
+html.codex-dream-skin.dream-art-wide aside.app-shell-left-panel {
+  background: linear-gradient(90deg,
+    var(--mu-sidebar-near),
+    var(--mu-sidebar-mid) 82%,
+    var(--mu-sidebar-far)) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The base skin has route-specific immersive sidebar selectors.  Match their
+ * specificity here so New Task, chats, Settings and Sites share this same
+ * warm dark gradient. */
+html.codex-dream-skin.dream-art-wide:has(main.main-surface) aside.app-shell-left-panel,
+html.codex-dream-skin.dream-art-wide:is(.dream-task-ambient, .dream-task-banner):has(main.main-surface) aside.app-shell-left-panel {
+  background: linear-gradient(90deg,
+    var(--mu-sidebar-near),
+    var(--mu-sidebar-mid) 82%,
+    var(--mu-sidebar-far)) !important;
+}
+
+/* Use the New Task sidebar treatment as the single sidebar treatment.  These
+ * route-specific selectors deliberately outrank the base immersive variants,
+ * which otherwise make chats darker than the New Task route. */
+html.codex-dream-skin.dream-art-wide.dream-theme-dark:has(main.main-surface.dream-home-shell) aside.app-shell-left-panel,
+html.codex-dream-skin.dream-art-wide.dream-theme-dark:is(.dream-task-ambient, .dream-task-banner):has(main.main-surface:not(.dream-home-shell)) aside.app-shell-left-panel {
+  background: linear-gradient(90deg,
+    var(--mu-sidebar-near),
+    var(--mu-sidebar-mid) 82%,
+    var(--mu-sidebar-far)) !important;
+}
+
+/* Eliminate the route transition wash that the base skin placed over the
+ * first New Task render.  Wallpaper remains continuous before and after the
+ * home-route marker is attached. */
+html.codex-dream-skin.dream-art-wide.dream-theme-dark:has(main.main-surface.dream-home-shell) main.main-surface.dream-home-shell,
+html.codex-dream-skin.dream-art-wide.dream-theme-dark:is(.dream-task-ambient, .dream-task-banner):has(main.main-surface:not(.dream-home-shell)) main.main-surface:not(.dream-home-shell) {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Interactive chrome: top bar, composer and New Task project strip share
+ * the same warm glass, while content cards retain the app's dark surface. */
+html.codex-dream-skin .composer-surface-chrome,
+html.codex-dream-skin.dream-art-wide main.dream-home-shell [class~="bg-token-side-bar-background"],
+html.codex-dream-skin.dream-theme-dark div.app-header-tint.draggable[class~="group/application-menu-top-bar"] {
+  background: var(--mu-glass) !important;
+  color: var(--dream-text) !important;
+  border-color: var(--mu-glass-edge) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 24%), inset 0 0 0 1px var(--mu-glass-edge) !important;
+  backdrop-filter: blur(10px) saturate(1.08) !important;
+}
+
+html.codex-dream-skin .composer-surface-chrome textarea,
+html.codex-dream-skin .composer-surface-chrome [contenteditable="true"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The user prefers a clean New Task screen: preserve its native heading but
+ * omit Codex's optional quick-start suggestion cards. */
+html.codex-dream-skin.dream-art-wide .dream-home .group\/home-suggestions {
+  display: none !important;
+}
+
+html.codex-dream-skin.dream-theme-dark div.app-header-tint.draggable[class~="group/application-menu-top-bar"] button:hover {
+  background: rgb(197 104 67 / 30%) !important;
+}

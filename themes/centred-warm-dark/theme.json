@@ -1,0 +1,14 @@
+{
+  "id": "mu-peiling-centred-warm-dark",
+  "name": "Mu Peiling · Centred Warm Dark",
+  "appearance": "dark",
+  "art": {
+    "focusX": 0.5,
+    "focusY": 0.42,
+    "safeArea": "left",
+    "taskMode": "ambient"
+  },
+  "palette": {
+    "accent": "#c96b4b"
+  }
+}
