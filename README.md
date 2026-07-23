@@ -1,5 +1,7 @@
 # Mu Peiling Codex Theme
 
+![Theme preview](screenshots/preview-blurred.png)
+
 一套适用于 Windows 版 Codex Dream Skin 的暖金深色主题包，包含两种壁纸构图：
 
 - `centred-warm-dark`：人物居中，适合新建任务页。
