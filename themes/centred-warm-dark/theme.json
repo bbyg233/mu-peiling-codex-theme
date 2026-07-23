@@ -2,6 +2,7 @@
   "id": "mu-peiling-centred-warm-dark",
   "name": "Mu Peiling · Centred Warm Dark",
   "appearance": "dark",
+  "image": "art.png",
   "art": {
     "focusX": 0.5,
     "focusY": 0.42,
