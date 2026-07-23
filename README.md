@@ -13,6 +13,11 @@
 
 下载并解压后，在主题包根目录右击 `install-theme.ps1`，选择“使用 PowerShell 运行”。
 
+> **注意：默认安装会替换你现有的 Dream Skin 自定义样式。**
+> 它不会覆盖 Dream Skin 的基础皮肤，但会替换 `dream-skin.css` 中托管标记之后的自定义 CSS。因此，如果你已经有自己的侧栏、玻璃效果或其他自定义规则，运行默认安装后将不再生效。脚本会先在主题包目录下创建 `backups` 文件夹，并保存旧样式副本。
+>
+> 只想安装壁纸和主题配置、保留已有样式时，请使用 `-ThemesOnly` 选项。
+
 若 Windows 阻止执行，在同一目录打开 PowerShell 后运行：
 
 ```powershell
@@ -23,7 +28,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\install-theme.ps1
 脚本会自动：
 
 - 复制两套主题到 `%LOCALAPPDATA%\CodexDreamSkin\themes`；
-- 将暖棕玻璃样式写入 Dream Skin 的托管自定义样式区；
+- 将暖棕玻璃样式写入 Dream Skin 的托管自定义样式区，并在主题包的 `backups` 文件夹备份原有自定义样式；
 - 保留 Dream Skin 的基础样式，不会覆盖整个皮肤文件。
 
 完成后右击 Dream Skin 托盘图标，选择 **已保存主题** → 选择任一 Mu Peiling 主题 → **应用或重新应用**。若当前窗口未刷新，再使用桌面的 **Codex Dream Skin** 快捷方式重启 Codex。

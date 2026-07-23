@@ -45,12 +45,18 @@ if (-not $ThemesOnly) {
     throw 'The managed custom-style marker was not found. Dream Skin may need updating; no file was changed.'
   }
   $base = $current.Substring(0, $index).TrimEnd()
+  $existingOverride = $current.Substring($index)
+  $backupRoot = Join-Path $packageRoot 'backups'
+  New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+  $backupPath = Join-Path $backupRoot ('dream-skin-custom-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.css')
+  [System.IO.File]::WriteAllText($backupPath, $existingOverride, [System.Text.UTF8Encoding]::new($false))
   $override = [System.IO.File]::ReadAllText($styleSource, [System.Text.Encoding]::UTF8).Trim()
   [System.IO.File]::WriteAllText(
     $engineCss,
     $base + [Environment]::NewLine + [Environment]::NewLine + $override + [Environment]::NewLine,
     [System.Text.UTF8Encoding]::new($false)
   )
+  Write-Host "Previous shared style backed up to: $backupPath"
 }
 
 Write-Host 'Theme files installed.'
